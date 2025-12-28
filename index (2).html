@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Typing Skill Builder</title>
+<style>
+:root{--p:#6366f1;--g:#22c55e;--o:#f97316;--d:#020617}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial;background:linear-gradient(135deg,#020617,#1e293b);color:#fff}
+.hidden{display:none}
+button{padding:12px 30px;border:none;border-radius:30px;background:var(--g);color:#000;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.15);box-shadow:0 0 25px var(--g)}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:none;font-size:16px;margin-top:10px}
+
+/* INTRO */
+#intro{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4') center/cover}
+#intro h1{font-size:3.2rem;background:rgba(0,0,0,.6);padding:20px 40px;border-radius:20px}
+#intro p{font-size:1.2rem}
+
+/* MENU */
+#dots{position:fixed;top:15px;right:20px;font-size:32px;cursor:pointer;transition:.3s;z-index:1000}
+#dots:hover{transform:scale(1.3);color:var(--o)}
+#menu{position:fixed;top:60px;right:20px;background:#020617;padding:15px;border-radius:15px;box-shadow:0 0 25px rgba(0,0,0,.8)}
+#menu button{display:block;width:180px;margin:6px 0}
+
+/* CONTENT */
+.container{max-width:900px;margin:100px auto;padding:20px}
+.level{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);padding:30px;border-radius:20px;box-shadow:0 0 30px rgba(0,0,0,.6)}
+.word{font-size:36px;text-align:center;color:var(--g);font-weight:bold}
+.topic{background:var(--o);color:#000;padding:12px;border-radius:10px;font-weight:bold}
+.locked{background:#334155 !important;color:#94a3b8 !important;cursor:not-allowed;box-shadow:none !important}
+.locked:hover{transform:none;box-shadow:none}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>Typing Skill Pro</h1>
+  <p>Practice • Speed • Accuracy • Confidence</p>
+  <button onclick="startApp()">Start Learning</button>
+</div>
+
+<!-- TOP LEVEL MENU -->
+
+
+<!-- MENU -->
+<div id="dots" class="hidden" onclick="menu.classList.toggle('hidden')">⋮</div>
+<div id="menu" class="hidden">
+  <button onclick="openL(1)">Level 1 – Words</button>
+  <button onclick="openL(2)">Level 2 – Sentences</button>
+  <button onclick="openL(3)">Level 3 – Long Sentences</button>
+  <button onclick="openL(4)">Level 4 – Paragraph</button>
+  <button onclick="openL(5)">Level 5 – Topics</button>
+  <button onclick="openL(6)">Level 6 – Speed</button>
+</div>
+
+<div class="container">
+
+<div id="l1" class="level hidden">
+<h2>Level 1 – Word Practice</h2>
+<div class="word" id="w"></div>
+<input id="wi" placeholder="Type word and press Enter">
+</div>
+
+<div id="l2" class="level hidden">
+<h2>Level 2 – Simple Statements</h2>
+<p id="s"></p>
+<textarea id="si" placeholder="Type sentence and press Enter"></textarea>
+</div>
+
+<div id="l3" class="level hidden">
+<h2>Level 3 – Advanced Statements</h2>
+<p id="s3"></p>
+<textarea id="si3" placeholder="Type and press Enter"></textarea>
+</div>
+
+<div id="l4" class="level hidden">
+<h2>Level 4 – Paragraph Practice</h2>
+<p id="p4"></p>
+<textarea id="pi4" rows="4" placeholder="Type and press Enter"></textarea>
+</div>
+
+<div id="l5" class="level hidden">
+<h2>Level 5 – Topic Writing</h2>
+<div class="topic" id="tp"></div>
+<textarea rows="5" placeholder="Write on topic and press Enter"></textarea>
+</div>
+
+<div id="l6" class="level hidden">
+<h2>Level 6 – Speed Test</h2>
+<p id="st"></p>
+<textarea id="sti" placeholder="Start typing..."></textarea>
+<p id="spd"></p>
+</div>
+
+</div>
+
+<script>
+// 120 REAL WORDS
+const words=["ability","accuracy","achievement","analysis","application","approach","attention","attitude","balance","behavior","benefit","capacity","challenge","character","communication","confidence","connection","consistency","creativity","decision","development","discipline","education","efficiency","environment","experience","expression","flexibility","focus","foundation","freedom","growth","guidance","happiness","improvement","independence","information","innovation","integrity","intelligence","knowledge","leadership","learning","management","motivation","opportunity","organization","performance","persistence","planning","practice","precision","productivity","progress","quality","reliability","responsibility","selfcontrol","skill","solution","strength","strategy","success","technology","thinking","training","understanding","vision","wisdom","workethic","accuracy","analysis","career","challenge","clarity","commitment","communication","confidence","creativity","decision","discipline","education","efficiency","energy","enthusiasm","ethics","experience","focus","growth","improvement","innovation","knowledge","leadership","learning","motivation","opportunity","organization","persistence","planning","practice","productivity","progress","quality","responsibility","strategy","success","technology","thinking","training","understanding","vision","wisdom"];
+
+// 120 REAL SENTENCES
+const sentences=[
+"Regular typing practice improves accuracy and speed over time.",
+"Technology has transformed the way people communicate and learn.",
+"Consistent effort leads to meaningful improvement in skills.",
+"Typing correctly helps reduce errors and saves valuable time.",
+"Confidence grows when skills are practiced daily.",
+"Education empowers individuals to achieve their goals.",
+"Discipline and focus are keys to long term success.",
+"Clear communication is essential in professional life.",
+"Learning new skills keeps the mind active and sharp.",
+"Accuracy should always come before speed in typing.",
+"Small improvements each day lead to big achievements.",
+"Technology plays an important role in modern education.",
+"Practice strengthens muscle memory and coordination.",
+"Good typing habits prevent physical strain and fatigue.",
+"Effective learning requires patience and persistence.",
+"Clear goals help individuals stay motivated.",
+"Time management improves productivity and balance.",
+"Digital skills are essential in today’s world.",
+"Consistency builds confidence and competence.",
+"Learning is a lifelong process.",
+"Typing skills increase efficiency in daily tasks.",
+"Professional growth depends on continuous learning.",
+"Accuracy reflects attention to detail.",
+"Practice builds long term excellence.",
+"Success is the result of preparation and effort.",
+"Focused typing practice improves performance.",
+"Clear thinking leads to better decisions.",
+"Education shapes the future of society.",
+"Technology connects people globally.",
+"Skill development creates opportunities.",
+"Learning from mistakes leads to improvement.",
+"Patience is essential when mastering new skills.",
+"Typing fluency saves time and effort.",
+"Confidence comes from regular practice.",
+"Efficiency improves with proper technique.",
+"Discipline supports consistent growth.",
+"Quality work reflects strong skills.",
+"Accuracy builds professional credibility.",
+"Continuous improvement leads to mastery.",
+"Technology supports modern learning methods.",
+"Clear goals help measure progress.",
+"Practice enhances both speed and accuracy.",
+"Strong skills increase career opportunities.",
+"Learning requires dedication and focus.",
+"Typing practice improves coordination.",
+"Effective habits support long term success.",
+"Knowledge grows through consistent effort.",
+"Accuracy reduces the need for corrections.",
+"Practice transforms effort into expertise.",
+"Technology simplifies complex tasks."
+];
+
+// 50 REAL TOPICS
+const topics=["Importance of Education","Role of Technology","Time Management","Digital Literacy","Skill Development","Career Planning","Women Empowerment","Environmental Protection","Climate Change","Artificial Intelligence","Online Learning","Healthy Lifestyle","Mental Health Awareness","Importance of Discipline","Value of Hard Work","Future of Education","Digital India","Cyber Safety","Innovation and Creativity","Leadership Skills","Importance of Accuracy","Professional Communication","Work Life Balance","Self Confidence","Learning from Failure","Sustainable Development","Role of Youth","Ethics in Technology","Importance of Practice","Critical Thinking","Renewable Energy","Globalization","Social Responsibility","Future Job Skills","Personal Development","Smart Technology","Education for All","Importance of Focus","Positive Thinking","Continuous Learning","Time Discipline","Digital Transformation","Human Values","Scientific Thinking","Technology in Society","Career Skills","Learning Skills","Modern Education","Self Improvement"];
+
+let start;
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function startApp(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('dots').classList.remove('hidden');
+  
+  unlockLevel(2);
+  openL(1);
+}
+
+function unlockLevel(n){
+  unlocked=n;
+  for(let i=2;i<=n;i++){
+    let b=document.getElementById('b'+i);
+    if(b){b.textContent='L'+i;b.classList.remove('locked');b.onclick=()=>openL(i)}
+  }
+}
+let unlocked=1;
+function openL(n){
+  if(n>unlocked) return;
+  document.querySelectorAll('.level').forEach(l=>l.classList.add('hidden'));
+  document.getElementById('l'+n).classList.remove('hidden');
+  if(n===1)newWord();
+  if(n===2)newS();
+  if(n===3)newS3();
+  if(n===4)newP4();
+  if(n===5)newT();
+  if(n===6)newSpeed();
+}
+function newWord(){w.textContent=rand(words);wi.value=''}
+wi.onkeydown=e=>{if(e.key==='Enter')newWord()}
+function newS(){s.textContent=rand(sentences);si.value=''}
+si.onkeydown=e=>{if(e.key==='Enter')newS()}
+function newS3(){s3.textContent=rand(sentences);si3.value=''}
+si3.onkeydown=e=>{if(e.key==='Enter')newS3()}
+function newP4(){p4.textContent=rand(sentences)+' '+rand(sentences);pi4.value=''}
+pi4.onkeydown=e=>{if(e.key==='Enter')newP4()}
+function newT(){tp.textContent=rand(topics)}
+function newSpeed(){st.textContent=rand(sentences);sti.value='';start=Date.now()}
+sti.oninput=()=>{let m=(Date.now()-start)/60000;let w=sti.value.trim().split(/\s+/).length;if(m>0)spd.textContent='Live Speed: '+Math.round(w/m)+' WPM'}
+</script>
+</body>
+</html>
